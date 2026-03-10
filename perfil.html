@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | Narrativas do Dérbi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">NARRATIVAS DO <span>DÉRBI</span></div>
+    </nav>
+
+    <div class="profile-wrapper">
+        <div class="profile-card">
+            <div id="profile-feedback" class="feedback-msg hidden"></div>
+
+            <div class="profile-pic-container">
+                <i id="profile-placeholder-icon" class="fas fa-user"></i>
+                <img id="profile-img" class="hidden" alt="Avatar">
+                
+                <label for="file-input" class="upload-btn">
+                    <i class="fas fa-camera" style="color: white; font-size: 1rem;"></i>
+                </label>
+                <input type="file" id="file-input" accept="image/*">
+            </div>
+
+            <h2 id="perf-name">Carregando...</h2>
+            <p id="perf-email"></p>
+            
+            <a href="alterar-senha.html" class="btn-secondary">Alterar Senha</a>
+            <a href="index.html" class="btn-voltar">VOLTAR AO INÍCIO</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, storage, onAuthStateChanged, updateProfile, ref, uploadBytes, getDownloadURL } from './auth.js';
+        
+        const img = document.getElementById('profile-img');
+        const icon = document.getElementById('profile-placeholder-icon');
+        const nameEl = document.getElementById('perf-name');
+        const emailEl = document.getElementById('perf-email');
+        const feedback = document.getElementById('profile-feedback');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                nameEl.innerText = user.displayName || "Usuário";
+                emailEl.innerText = user.email;
+                if(user.photoURL) {
+                    img.src = user.photoURL;
+                    img.classList.remove('hidden');
+                    icon.classList.add('hidden');
+                }
+            } else { window.location.href = 'index.html'; }
+        });
+
+        document.getElementById('file-input').onchange = async (e) => {
+            const file = e.target.files[0];
+            if(!file) return;
+            
+            feedback.innerText = "ATUALIZANDO FOTO...";
+            feedback.className = "feedback-msg msg-success";
+            feedback.classList.remove('hidden');
+
+            try {
+                const storageRef = ref(storage, `profiles/${auth.currentUser.uid}`);
+                const snapshot = await uploadBytes(storageRef, file);
+                const url = await getDownloadURL(snapshot.ref);
+                await updateProfile(auth.currentUser, { photoURL: url });
+                
+                img.src = url;
+                img.classList.remove('hidden');
+                icon.classList.add('hidden');
+                feedback.innerText = "FOTO ATUALIZADA COM SUCESSO!";
+                setTimeout(() => feedback.classList.add('hidden'), 3000);
+            } catch (err) {
+                feedback.innerText = "ERRO NO UPLOAD: " + err.message;
+                feedback.className = "feedback-msg msg-error";
+            }
+        };
+    </script>
+</body>
+</html>

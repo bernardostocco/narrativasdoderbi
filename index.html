@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narrativas do Dérbi | Jornalismo de Profundidade</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">NARRATIVAS DO <span>DÉRBI</span></div>
+        <ul class="nav-links">
+            <li><a href="#" class="tab-link active" data-tab="home">Home</a></li>
+            <li><a href="#" class="tab-link" data-tab="historia">História</a></li>
+            <li><a href="#" class="tab-link" data-tab="cultura">Cultura</a></li>
+            <li><a href="#" class="tab-link" data-tab="economia">Economia</a></li>
+            <li><a href="#" class="tab-link" data-tab="sobre">Sobre</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <a href="perfil.html" id="user-display-name" class="hidden user-profile-link"></a>
+            <button id="btn-login-open">Acessar</button>
+            <button id="btn-logout" class="hidden">Sair</button>
+        </div>
+    </nav>
+
+    <main id="content-area">
+        <section id="hero">
+            <div class="hero-content">
+                <h1>A Voz da Arquibancada,<br>a Alma do Jogo.</h1>
+                <p>Memória, Cultura e o Negócio da Bola.</p>
+            </div>
+        </section>
+        
+        <section class="content-section">
+            <h2>Destaques Jornalísticos</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <div class="card-img"></div>
+                    <div class="card-body">
+                        <h3>O Confronto de 1917</h3>
+                        <p>A crônica definitiva sobre a tarde que dividiu Campinas em dois corações.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img"></div>
+                    <div class="card-body">
+                        <h3>Arquibancada Viva</h3>
+                        <p>HQ multimídia narrando a evolução dos mosaicos e da festa das torcidas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal"><i class="fas fa-times"></i></span>
+            <div class="tabs-auth">
+                <button id="tab-login" class="active">Login</button>
+                <button id="tab-register">Cadastro</button>
+            </div>
+            
+            <form id="auth-form">
+                <div id="auth-feedback" class="feedback-msg hidden"></div>
+
+                <div id="group-name" class="form-group hidden">
+                    <input type="text" id="reg-name" placeholder="Seu Nome Completo">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Seu E-mail" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Sua Senha" required>
+                    <i class="fas fa-eye toggle-password" data-target="password"></i>
+                </div>
+                <div id="group-confirm" class="form-group hidden">
+                    <input type="password" id="confirm-password" placeholder="Confirme a Senha">
+                    <i class="fas fa-eye toggle-password" data-target="confirm-password"></i>
+                </div>
+                <button type="submit" id="auth-submit">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

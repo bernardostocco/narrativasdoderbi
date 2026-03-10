@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Senha | Narrativas do Dérbi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">NARRATIVAS DO <span>DÉRBI</span></div>
+    </nav>
+
+    <div class="profile-wrapper">
+        <div class="password-card">
+            <h2 style="border:none; padding:0; margin-bottom: 1rem;">Nova Senha</h2>
+            <p class="alert-info">Por segurança, sua nova senha deve ter no mínimo 6 caracteres.</p>
+
+            <form id="password-form">
+                <div class="form-group">
+                    <input type="password" id="new-password" placeholder="Digite a nova senha" required>
+                    <i class="fas fa-eye toggle-password" data-target="new-password"></i>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="confirm-new-password" placeholder="Confirme a nova senha" required>
+                    <i class="fas fa-eye toggle-password" data-target="confirm-new-password"></i>
+                </div>
+                <button type="submit" id="auth-submit">Atualizar Senha</button>
+            </form>
+            
+            <a href="perfil.html" class="btn-secondary">Cancelar</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, onAuthStateChanged } from './auth.js';
+        import { updatePassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // Proteção de rota
+        onAuthStateChanged(auth, (user) => {
+            if (!user) window.location.href = 'index.html';
+        });
+
+        // Lógica de ver senha
+        document.querySelectorAll('.toggle-password').forEach(icon => {
+            icon.onclick = function() {
+                const input = document.getElementById(this.dataset.target);
+                input.type = input.type === "password" ? "text" : "password";
+                this.classList.toggle('fa-eye-slash');
+            };
+        });
+
+        const passForm = document.getElementById('password-form');
+        passForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const newPass = document.getElementById('new-password').value;
+            const confirmPass = document.getElementById('confirm-new-password').value;
+
+            if (newPass !== confirmPass) {
+                alert("As senhas não coincidem!");
+                return;
+            }
+
+            if (newPass.length < 6) {
+                alert("A senha deve ter pelo menos 6 caracteres.");
+                return;
+            }
+
+            try {
+                await updatePassword(auth.currentUser, newPass);
+                alert("Senha atualizada com sucesso!");
+                window.location.href = 'perfil.html';
+            } catch (err) {
+                if (err.code === 'auth/requires-recent-login') {
+                    alert("Para alterar a senha, você precisa ter feito login recentemente. Por favor, saia e entre novamente.");
+                } else {
+                    alert("Erro ao atualizar: " + err.message);
+                }
+            }
+        };
+    </script>
+</body>
+</html>

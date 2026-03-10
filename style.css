@@ -1,0 +1,553 @@
+/* ==========================================================================
+   NARRATIVAS DO DÉRBI - FOLHA DE ESTILO OFICIAL (UX/UI MODERNA)
+   DESENVOLVIDO PARA: BERNARDO STOCCO
+   CORES: VERDE (#006B4F), DOURADO (#C2A83E), PRETO (#000000)
+   ========================================================================== */
+
+/* 1. IMPORTAÇÃO DE FONTES (MODERNAS E EDITORIAIS) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+
+/* 2. VARIÁVEIS DE DESIGN SYSTEM */
+:root {
+    --primary: #006B4F;    /* Verde Oficial */
+    --accent: #C2A83E;     /* Dourado Oficial */
+    --dark: #000000;       /* Preto Absoluto */
+    --white: #FFFFFF;      /* Branco Puro */
+    --surface: #080808;    /* Superfície de Cards/Modais */
+    --border: #1a1a1a;     /* Bordas de Contraste */
+    --text-gray: #888888;  /* Texto Secundário */
+    --error: #ff4444;      /* Feedback de Erro */
+    
+    /* Fontes */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* 3. RESET E CONFIGURAÇÕES GLOBAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+/* 4. COMPONENTES DE FEEDBACK VISUAL (SUBSTITUINDO POPUPS DO NAVEGADOR) */
+.feedback-msg {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    border-radius: 2px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.msg-success { 
+    color: var(--primary); 
+    border: 1px solid var(--primary); 
+    background: rgba(0, 107, 79, 0.08); 
+}
+
+.msg-error { 
+    color: var(--error); 
+    border: 1px solid var(--error); 
+    background: rgba(255, 68, 68, 0.08); 
+}
+
+/* 5. BARRA DE NAVEGAÇÃO (NAVBAR) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background: rgba(0,0,0,0.98);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--white);
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.logo span { 
+    color: var(--accent); 
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.nav-links a.active, 
+.nav-links a:hover {
+    opacity: 1;
+    color: var(--accent);
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.user-profile-link {
+    color: var(--accent) !important;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.user-profile-link:hover {
+    border: 1px solid var(--accent);
+    background: rgba(194, 168, 62, 0.05);
+}
+
+.auth-buttons button {
+    padding: 0.7rem 1.5rem;
+    border-radius: 2px;
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.75rem;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#btn-login-open {
+    background: var(--primary);
+    color: var(--white);
+}
+
+#btn-logout {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+#btn-login-open:hover {
+    background: var(--accent);
+    color: var(--dark);
+}
+
+/* 6. BANNER HERO (HOME) */
+#hero {
+    height: 65vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    background: linear-gradient(135deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0) 100%), 
+                url('https://images.unsplash.com/photo-1518604940578-831885680193?q=80&w=2000') center/cover no-repeat;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 4.8rem;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.hero-content p {
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+}
+
+/* 7. GRID DE CONTEÚDO EDITORIAL */
+.content-section {
+    padding: 6rem 5%;
+    max-width: 1400px;
+    margin: auto;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 4rem;
+    border-left: 8px solid var(--primary);
+    padding-left: 2rem;
+    font-weight: 700;
+}
+
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 4rem;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-bottom: 5px solid var(--border);
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    border-color: var(--primary);
+    border-bottom-color: var(--primary);
+    transform: translateY(-10px);
+}
+
+.card-img {
+    width: 100%;
+    height: 260px;
+    background: #030303;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-img::after {
+    content: '\f1c5';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 3rem;
+    color: #121212;
+}
+
+.card-body {
+    padding: 2.5rem;
+}
+
+.card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+    color: var(--white);
+    font-weight: 700;
+}
+
+.card p {
+    font-size: 1rem;
+    color: var(--text-gray);
+    line-height: 1.8;
+}
+
+/* 8. MODAL DE AUTENTICAÇÃO */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.97);
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: #020202;
+    margin: 5% auto;
+    padding: 5rem 4rem;
+    width: 95%;
+    max-width: 540px;
+    border: 1px solid var(--primary);
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+.close-modal {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: var(--text-gray);
+    transition: 0.3s;
+}
+
+.close-modal:hover { 
+    color: var(--accent); 
+}
+
+.tabs-auth {
+    display: flex;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs-auth button {
+    flex: 1;
+    padding: 1.2rem;
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    cursor: pointer;
+    font-weight: 900;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-bottom: 4px solid transparent;
+    transition: 0.3s;
+}
+
+.tabs-auth button.active {
+    color: var(--white);
+    border-bottom-color: var(--primary);
+}
+
+.form-group {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1.4rem;
+    background: #050505;
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-size: 1.05rem;
+    border-radius: 0;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--accent);
+    outline: none;
+    background: #080808;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-gray);
+    z-index: 10;
+    transition: 0.3s;
+}
+
+.toggle-password:hover { 
+    color: var(--accent); 
+}
+
+#auth-submit {
+    width: 100%;
+    padding: 1.4rem;
+    background: var(--primary);
+    border: none;
+    color: var(--white);
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+#auth-submit:hover {
+    background: var(--accent);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* 9. PÁGINA DE PERFIL (ESTILO MODERNO E EXCLUSIVO) */
+.profile-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 80px);
+    padding: 4rem 2rem;
+}
+
+.profile-card {
+    background: var(--surface);
+    width: 100%;
+    max-width: 520px;
+    padding: 6rem 4rem;
+    border: 1px solid var(--primary);
+    text-align: center;
+    position: relative;
+}
+
+/* Barra verde lateral decorativa (DNA da Marca) */
+.profile-card::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 100px;
+    background: var(--primary);
+}
+
+.profile-pic-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 3.5rem;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #020202;
+}
+
+#profile-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#profile-placeholder-icon {
+    font-size: 5rem;
+    color: #121212;
+}
+
+.upload-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: var(--primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 3px solid var(--surface);
+    z-index: 5;
+    transition: 0.3s;
+}
+
+.upload-btn:hover {
+    background: var(--accent);
+    transform: scale(1.1);
+}
+
+#file-input { 
+    display: none; 
+}
+
+.profile-card h2 {
+    font-family: var(--font-heading);
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+    border-left: none;
+    padding-left: 0;
+    font-weight: 900;
+}
+
+.profile-card p {
+    color: var(--accent);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4rem;
+    letter-spacing: 0.5px;
+}
+
+/* 10. BOTÕES SECUNDÁRIOS E NAVEGAÇÃO INTERNA */
+.btn-secondary {
+    display: block;
+    width: 100%;
+    padding: 1.3rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.85rem;
+}
+
+.btn-secondary:hover {
+    background: rgba(194, 168, 62, 0.08);
+}
+
+.btn-voltar {
+    display: block;
+    width: 100%;
+    padding: 1.3rem;
+    background: var(--primary);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-voltar:hover {
+    background: #008a66;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS */
+@media (max-width: 768px) {
+    .navbar { padding: 1.2rem 3%; }
+    .nav-links { display: none; } /* Sugestão: Menu hamburguer futuro */
+    .hero-content h1 { font-size: 3rem; }
+    h2 { font-size: 2.2rem; padding-left: 1.2rem; }
+    .modal-content, .profile-card { padding: 4rem 2rem; }
+}
